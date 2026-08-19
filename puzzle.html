@@ -1,0 +1,796 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>المفتاح الثالث</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+
+    font-family:"Cairo",sans-serif;
+
+    background:
+    radial-gradient(circle at 20% 20%, #f5d9cf, transparent 30%),
+    radial-gradient(circle at 80% 80%, #e8cfc5, transparent 30%),
+    #f4ebe6;
+
+    color:#59443c;
+}
+
+.page{
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+}
+
+.container{
+    width:min(750px,95%);
+
+    text-align:center;
+}
+
+.card{
+    background:rgba(255,250,247,.97);
+
+    border:1px solid #dec9bd;
+
+    border-radius:32px;
+
+    padding:35px 20px;
+
+    box-shadow:
+    0 25px 70px rgba(80,55,45,.18);
+}
+
+.step{
+    color:#a27a69;
+
+    font-size:14px;
+
+    letter-spacing:2px;
+
+    margin-bottom:10px;
+}
+
+h1{
+    color:#704e41;
+
+    font-size:36px;
+
+    margin-bottom:8px;
+}
+
+.text{
+    color:#76615a;
+
+    margin-bottom:25px;
+
+    line-height:1.8;
+}
+
+
+/* البازل */
+
+.puzzle{
+
+    width:min(450px,90vw);
+
+    height:min(450px,90vw);
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    grid-template-rows:repeat(3,1fr);
+
+    gap:3px;
+
+    background:#fff;
+
+    padding:3px;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 15px 35px rgba(70,50,40,.20);
+}
+
+
+/* قطع البازل */
+
+.piece{
+
+    background-image:url("puzzle.jpg");
+
+    background-size:300% 300%;
+
+    border:none;
+
+    cursor:pointer;
+
+    transition:
+    transform .25s ease,
+    outline .25s ease;
+
+}
+
+
+/* لما تضغطي على قطعة */
+
+.piece:hover{
+
+    transform:scale(.97);
+
+}
+
+
+/* القطعة المختارة */
+
+.piece.selected{
+
+    outline:4px solid #805e50;
+
+    outline-offset:-4px;
+
+    transform:scale(.95);
+
+}
+
+
+/* الفوز */
+
+.win{
+
+    display:none;
+
+    padding:45px 20px;
+
+    animation:winAppear 1s ease forwards;
+
+}
+
+.win.show{
+
+    display:block;
+
+}
+
+
+@keyframes winAppear{
+
+    0%{
+        opacity:0;
+
+        transform:scale(.5);
+    }
+
+    60%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        opacity:1;
+
+        transform:scale(1);
+    }
+
+}
+
+
+/* المفتاح */
+
+.big-key{
+
+    font-size:65px;
+
+    margin-bottom:10px;
+
+    animation:keyBounce 1s infinite;
+
+}
+
+
+@keyframes keyBounce{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+}
+
+
+/* كلمة الفوز */
+
+.win-title{
+
+    font-size:52px;
+
+    font-weight:700;
+
+    color:#805e50;
+
+    margin-bottom:15px;
+
+    animation:titlePulse 1s infinite alternate;
+
+}
+
+
+@keyframes titlePulse{
+
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.08);
+    }
+
+}
+
+
+.win-text{
+
+    color:#66534c;
+
+    font-size:18px;
+
+    line-height:2;
+
+}
+
+
+.countdown{
+
+    margin-top:20px;
+
+    color:#805e50;
+
+    font-size:18px;
+
+    font-weight:600;
+
+}
+
+
+/* الاحتفال */
+
+.confetti{
+
+    position:fixed;
+
+    top:-30px;
+
+    font-size:25px;
+
+    pointer-events:none;
+
+    z-index:100;
+
+    animation:fall linear forwards;
+
+}
+
+
+@keyframes fall{
+
+    0%{
+
+        transform:
+        translateY(-30px)
+        rotate(0deg);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+        translateY(110vh)
+        rotate(720deg);
+
+        opacity:0;
+
+    }
+
+}
+
+
+@media(max-width:500px){
+
+    h1{
+        font-size:30px;
+    }
+
+    .win-title{
+        font-size:42px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+<div class="container">
+
+
+<!-- البازل -->
+
+<div
+    class="card"
+    id="puzzleCard"
+>
+
+    <div class="step">
+
+        المفتاح الثالث
+
+    </div>
+
+
+    <h1>
+
+        رتبي الصورة
+
+    </h1>
+
+
+    <p class="text">
+
+        اضغطي على قطعتين لتبدلي مكانهما.
+
+        <br>
+
+        حاولي تكملي الصورة قبل انتهاء الوقت.
+
+    </p>
+
+
+    <div
+        class="puzzle"
+        id="puzzle"
+    ></div>
+
+</div>
+
+
+
+<!-- شاشة الفوز -->
+
+<div
+    class="card win"
+    id="win"
+>
+ <div class="big-key">
+
+        🔑
+
+    </div>
+
+
+    <div class="win-title">
+
+        لقد فزتِ!
+
+    </div>
+
+
+    <p class="win-text">
+
+        لقد اكتملت الصورة!
+
+        <br>
+
+        حصلتِ على المفتاح الثالث.
+
+        <br>
+
+        برافو عليكِ.
+
+        <br>
+
+        دلوقتي المفاجأة الحقيقية هتبدأ.
+
+    </p>
+
+
+    <div
+        class="countdown"
+        id="countdown"
+    >
+
+        الانتقال للمفاجأة خلال 10 ثواني
+
+    </div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<script>
+
+
+const puzzle =
+    document.getElementById("puzzle");
+
+
+let pieces = [];
+
+let selectedIndex = null;
+
+
+/*
+    أرقام قطع الصورة
+*/
+
+for(let i = 0; i < 9; i++){
+
+    pieces.push(i);
+
+}
+
+
+/*
+    خلط الصورة
+*/
+
+for(
+    let i = pieces.length - 1;
+    i > 0;
+    i--
+){
+
+    const random =
+        Math.floor(
+            Math.random() * (i + 1)
+        );
+
+
+    const temp =
+        pieces[i];
+
+
+    pieces[i] =
+        pieces[random];
+
+
+    pieces[random] =
+        temp;
+
+}
+
+
+/*
+    رسم البازل
+*/
+
+function createPuzzle(){
+
+    puzzle.innerHTML = "";
+
+
+    for(
+        let i = 0;
+        i < pieces.length;
+        i++
+    ){
+
+        const position =
+            pieces[i];
+
+
+        const piece =
+            document.createElement("div");
+
+
+        piece.className =
+            "piece";
+
+
+        const row =
+            Math.floor(position / 3);
+
+
+        const column =
+            position % 3;
+
+
+        piece.style.backgroundPosition =
+            (column * 50) +
+            "% " +
+            (row * 50) +
+            "%";
+
+
+        piece.dataset.index =
+            i;
+
+
+        piece.onclick =
+            function(){
+
+                selectPiece(i);
+
+            };
+
+
+        puzzle.appendChild(piece);
+
+    }
+
+}
+
+
+createPuzzle();
+
+
+/*
+    اختيار وتبديل القطع
+*/
+
+function selectPiece(index){
+
+    const allPieces =
+        document.querySelectorAll(".piece");
+
+
+    /*
+        أول قطعة
+    */
+
+    if(selectedIndex === null){
+
+        selectedIndex =
+            index;
+
+
+        allPieces[index]
+            .classList.add("selected");
+
+
+        return;
+
+    }
+
+
+    /*
+        الضغط على نفس القطعة
+    */
+
+    if(selectedIndex === index){
+
+        allPieces[index]
+            .classList.remove("selected");
+
+
+        selectedIndex =
+            null;
+
+
+        return;
+
+    }
+
+
+    /*
+        تبديل القطعتين
+    */
+
+    const temp =
+        pieces[selectedIndex];
+
+
+    pieces[selectedIndex] =
+        pieces[index];
+
+
+    pieces[index] =
+        temp;
+
+
+    selectedIndex =
+        null;
+
+
+    createPuzzle();
+
+}
+
+
+/*
+    فور لوب للـ 20 ثانية
+
+    كل ثانية تمر.
+
+    عند الثانية 20 يظهر الفوز.
+
+*/
+
+for(let second = 1; second <= 30; second++){
+
+    setTimeout(function(){
+
+        if(second === 20){
+
+            showWin();
+
+        }
+
+    },second * 1000);
+
+}
+
+
+/*
+    الفوز
+*/
+
+function showWin(){
+
+    document
+        .getElementById("puzzleCard")
+        .style.display = "none";
+
+
+    document
+        .getElementById("win")
+        .classList.add("show");
+
+
+    celebration();
+
+
+    let seconds = 10;
+
+
+    const countdown =
+        document.getElementById("countdown");
+
+
+    const timer =
+        setInterval(function(){
+
+            seconds--;
+
+
+            countdown.innerText =
+                "الانتقال للمفاجأة خلال "
+                + seconds
+                + " ثواني";
+
+
+            if(seconds <= 0){
+
+                clearInterval(timer);
+
+
+                document.body.style.transition =
+                    "opacity 1s";
+
+
+                document.body.style.opacity =
+                    "0";
+
+
+                setTimeout(function(){
+
+                    window.location.href =
+                        "surprise.html";
+
+                },1000);
+
+            }
+
+        },1000);
+
+}
+
+
+/*
+    احتفال الفوز
+*/
+
+function celebration(){
+
+    const symbols = [
+        "✦",
+        "✧",
+        "◆",
+        "◇",
+        "★",
+        "♥",
+        "🎉"
+    ];
+
+
+    for(let i = 0; i < 50; i++){
+
+        setTimeout(function(){
+
+            const item =
+                document.createElement("div");
+
+
+            item.className =
+                "confetti";
+ item.innerText =
+                symbols[
+                    Math.floor(
+                        Math.random()
+                        * symbols.length
+                    )
+                ];
+
+
+            item.style.left =
+                Math.random() * 100 + "%";
+
+
+            item.style.animationDuration =
+                (2 + Math.random() * 2) + "s";
+
+
+            document.body.appendChild(item);
+
+
+            setTimeout(function(){
+
+                item.remove();
+
+            },4000);
+
+
+        },i * 50);
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

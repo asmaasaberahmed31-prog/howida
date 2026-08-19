@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>المفتاح الأول</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family:"Cairo",sans-serif;
+    background:#f5ede8;
+    color:#59443c;
+}
+
+.background{
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(
+        circle at 15% 20%,
+        rgba(190,145,125,.25),
+        transparent 30%
+    ),
+    radial-gradient(
+        circle at 85% 80%,
+        rgba(210,170,150,.25),
+        transparent 30%
+    );
+}
+
+.page{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    position:relative;
+}
+
+.container{
+    width:min(900px,95%);
+    position:relative;
+    z-index:5;
+}
+
+
+/* شاشة المفتاح */
+
+.key-screen{
+    background:rgba(255,255,255,.96);
+
+    border:1px solid #dec9bd;
+
+    border-radius:32px;
+
+    padding:55px 25px;
+
+    text-align:center;
+
+    box-shadow:
+    0 25px 70px rgba(80,55,45,.18);
+}
+
+.step{
+    font-size:14px;
+    color:#a27a69;
+    letter-spacing:2px;
+    margin-bottom:12px;
+}
+
+h1{
+    font-family:
+    "Playfair Display",
+    "Cairo",
+    serif;
+
+    font-size:43px;
+
+    color:#704e41;
+
+    margin-bottom:12px;
+}
+
+.subtitle{
+    color:#76615a;
+    margin-bottom:30px;
+}
+
+
+/* المفتاح */
+
+.key{
+    width:90px;
+    height:90px;
+
+    margin:0 auto 25px;
+
+    border-radius:50%;
+
+    background:#806052;
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:43px;
+
+    box-shadow:
+    0 12px 30px rgba(100,70,55,.25);
+}
+
+
+/* الظرف */
+
+.envelope{
+    width:280px;
+    height:175px;
+
+    margin:0 auto;
+
+    position:relative;
+
+    cursor:pointer;
+}
+
+.envelope-body{
+    position:absolute;
+
+    bottom:0;
+    left:0;
+
+    width:100%;
+    height:135px;
+
+    background:#e5cec3;
+
+    border-radius:8px;
+
+    box-shadow:
+    0 12px 25px rgba(80,55,45,.15);
+}
+
+.envelope-body:before{
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+        145deg,
+        transparent 49%,
+        #c9aa9b 50%,
+        transparent 51%
+    ),
+    linear-gradient(
+        35deg,
+        transparent 49%,
+        #c9aa9b 50%,
+        transparent 51%
+    );
+}
+
+.flap{
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:0;
+    height:0;
+
+    border-left:140px solid transparent;
+    border-right:140px solid transparent;
+    border-top:90px solid #d2b5a7;
+
+    transform-origin:top center;
+
+    transition:1s;
+
+    z-index:3;
+}
+
+.seal{
+    position:absolute;
+
+    top:68px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:45px;
+    height:45px;
+
+    border-radius:50%;
+
+    background:#805b4c;
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    z-index:10;
+
+    transition:.5s;
+}
+
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+.envelope.open .seal{
+    opacity:0;
+}
+
+
+/* الدعوة الكبيرة */
+
+.invitation{
+    display:none;
+
+    background:#fffaf7;
+
+    border:1px solid #d9c1b5;
+
+    border-radius:32px;
+
+    padding:45px 30px;
+
+    text-align:center;
+
+    box-shadow:
+    0 25px 70px rgba(80,55,45,.20);
+
+    animation:appear .8s ease;
+}
+
+.invitation.show{
+    display:block;
+}
+
+@keyframes appear{
+
+    from{
+        opacity:0;
+        transform:translateY(30px) scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+}
+
+.invitation-title{
+    font-family:
+    "Playfair Display",
+    "Cairo",
+    serif;
+
+    font-size:40px;
+
+    color:#704e41;
+
+    margin-bottom:22px;
+}
+
+.invitation-text{
+    font-size:17px;
+
+    line-height:2.1;
+
+    color:#66534c;
+
+    margin-bottom:30px;
+}
+
+
+/* الأسماء */
+
+.names{
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+    margin:30px 0;
+}
+
+.name{
+    border:1px solid #d5b9aa;
+background:#fff;
+
+    color:#765346;
+
+    padding:12px 30px;
+
+    border-radius:40px;
+
+    font-family:"Cairo",sans-serif;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.name:hover{
+    transform:translateY(-3px);
+
+    background:#f7ebe5;
+}
+
+.name.active{
+    background:#805e50;
+
+    color:white;
+
+    border-color:#805e50;
+}
+
+
+/* الدعوات */
+
+.person-invite{
+    display:none;
+
+    margin:20px auto 28px;
+
+    padding:30px 25px;
+
+    width:min(650px,95%);
+
+    background:#fff;
+
+    border:1px solid #ddc8bd;
+
+    border-radius:22px;
+
+    box-shadow:
+    0 10px 30px rgba(80,55,45,.12);
+}
+
+.person-invite.show{
+    display:block;
+
+    animation:inviteShow .5s ease;
+}
+
+@keyframes inviteShow{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.mini-envelope{
+    font-size:32px;
+
+    margin-bottom:8px;
+}
+
+.person-invite h3{
+    font-family:
+    "Playfair Display",
+    "Cairo",
+    serif;
+
+    font-size:28px;
+
+    color:#704e41;
+
+    margin-bottom:15px;
+}
+
+.person-invite p{
+    font-size:16px;
+
+    line-height:2.1;
+
+    color:#66534c;
+}
+
+
+/* زر المفتاح الثاني */
+
+.next-btn{
+    border:0;
+
+    padding:14px 40px;
+
+    border-radius:40px;
+
+    background:#805e50;
+
+    color:white;
+
+    font-family:"Cairo",sans-serif;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:
+    0 10px 25px rgba(100,70,55,.20);
+}
+
+.next-btn:hover{
+    background:#65483e;
+
+    transform:translateY(-2px);
+}
+
+
+/* الموبايل */
+
+@media(max-width:600px){
+
+    .key-screen{
+        padding:40px 18px;
+    }
+
+    h1{
+        font-size:34px;
+    }
+
+    .invitation{
+        padding:35px 18px;
+    }
+
+    .invitation-title{
+        font-size:32px;
+    }
+
+    .invitation-text{
+        font-size:15px;
+    }
+
+    .person-invite p{
+        font-size:15px;
+    }
+
+    .name{
+        padding:11px 25px;
+    }
+
+    .envelope{
+        transform:scale(.9);
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="background"></div>
+
+
+<div class="page">
+
+<div class="container">
+
+
+<!-- المفتاح الأول -->
+
+<div class="key-screen" id="keyScreen">
+
+    <div class="step">
+        المفتاح الأول
+    </div>
+
+    <h1>
+        أول خطوة في المفاجأة
+    </h1>
+
+    <p class="subtitle">
+        في ظرف مستني حضرتك تفتحيه
+    </p>
+
+    <div class="key">
+        🔑
+    </div>
+
+    <div
+        class="envelope"
+        id="envelope"
+        onclick="openEnvelope()"
+    >
+
+        <div class="flap"></div>
+
+        <div class="envelope-body"></div>
+
+        <div class="seal">
+            ♥
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- الدعوة -->
+
+<div
+    class="invitation"
+    id="invitation"
+>
+
+    <div class="step">
+        الدعوة الأولى
+    </div>
+
+
+    <div class="invitation-title">
+        إلى حماتي الغالية
+    </div>
+
+
+    <div class="invitation-text">
+
+        حبيت تكون أول خطوة في المفاجأة
+        مخصصة لحضرتك.
+
+        <br>
+
+        ربنا يكرم حضرتك ويفرح قلبك،
+        ويباركلك في أولادك،
+        ويكتبلك دايمًا الخير والراحة.
+
+        <br>
+
+        ربنا يجمعكم دايمًا على المحبة،
+        ويجعل كل خطوة جاية في حياتكم
+        فيها فرحة ورضا وستر.
+
+        <br>
+
+        ودي مش مجرد دعوة،
+        دي دعوة من قلبي لحضرتك
+        إنك تكوني معانا في يوم
+        يفضل ذكرى حلوة لينا كلنا.
+
+    </div>
+
+
+    <!-- أسماء الأسرة -->
+
+    <div class="names">
+
+        <button
+            class="name"
+            onclick="showInvite(1)"
+        >
+            محمد
+        </button>
+
+
+        <button
+            class="name"
+            onclick="showInvite(2)"
+        >
+            يوسف
+        </button>
+
+
+        <button
+            class="name"
+            onclick="showInvite(3)"
+        >
+            رضوى
+        </button>
+
+    </div>
+
+
+
+    <!-- دعوة محمد -->
+
+    <div
+        class="person-invite"
+        id="invite1"
+    >
+
+        <div class="mini-envelope">
+            ✉
+        </div>
+
+        <h3>
+            دعوة محمد
+        </h3>
+
+        <p>
+
+            محمد، ربنا يكرمك ويكتبلك الخير
+            في كل خطوة جاية في حياتك.
+
+            <br>
+ ربنا يعوضك عن كل حاجة فاتت،
+            ويفرح قلبك،
+            ويرزقك راحة البال والستر.
+
+            <br>
+
+            ونفرح بيك دايمًا ونشوفك
+            في أحسن حال.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- دعوة يوسف -->
+
+    <div
+        class="person-invite"
+        id="invite2"
+    >
+
+        <div class="mini-envelope">
+            ✉
+        </div>
+
+        <h3>
+            دعوة يوسف
+        </h3>
+
+        <p>
+
+            يوسف، ربنا يكتبلك الخير
+            في كل خطوة جاية.
+
+            <br>
+
+            ويديم عليك نعمة أهلك،
+            ويجمعكم دايمًا على المحبة.
+
+            <br>
+
+            وربنا يوفقك في حياتك،
+            ويحققلك اللي نفسك فيه،
+            ويفرح قلبك ويجعل أيامك
+            كلها خير.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- دعوة رضوى -->
+
+    <div
+        class="person-invite"
+        id="invite3"
+    >
+
+        <div class="mini-envelope">
+            ✉
+        </div>
+
+        <h3>
+            دعوة رضوى
+        </h3>
+
+        <p>
+
+            رضوى، ربنا يحفظك ويبارك في عمرك،
+            ويفرح قلبك دايمًا.
+
+            <br>
+
+            ويحققلك كل حاجة نفسك فيها،
+            ويكتبلك الخير في كل خطوة.
+
+            <br>
+
+            وتفضلي دايمًا مصدر فرحة
+            لأهلك وكل اللي حواليكي.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- المفتاح الثاني -->
+
+    <button
+        class="next-btn"
+        onclick="goToKeyTwo()"
+    >
+        اكتشفي المفتاح الثاني
+    </button>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<script>
+
+
+/* فتح الظرف */
+
+function openEnvelope(){
+
+    const envelope =
+        document.getElementById("envelope");
+
+
+    envelope.classList.add("open");
+
+
+    setTimeout(function(){
+
+        document
+        .getElementById("keyScreen")
+        .style.display = "none";
+
+
+        document
+        .getElementById("invitation")
+        .classList.add("show");
+
+    },1000);
+
+}
+
+
+
+/* تبديل الدعوات */
+
+function showInvite(number){
+
+    const invites =
+        document.querySelectorAll(".person-invite");
+
+
+    const buttons =
+        document.querySelectorAll(".name");
+
+
+    invites.forEach(function(invite){
+
+        invite.classList.remove("show");
+
+    });
+
+
+    buttons.forEach(function(button){
+
+        button.classList.remove("active");
+
+    });
+
+
+    document
+        .getElementById("invite" + number)
+        .classList.add("show");
+
+
+    buttons[number - 1]
+        .classList.add("active");
+
+}
+
+
+
+/* المفتاح الثاني */
+
+function goToKeyTwo(){
+
+    document.body.style.transition =
+        "opacity .8s";
+
+    document.body.style.opacity =
+        "0";
+
+
+    setTimeout(function(){
+
+        window.location.href =
+            "key2.html";
+
+    },800);
+
+}
+
+</script>
+
+
+</body>
+
+</html>

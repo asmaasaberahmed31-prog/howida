@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>هدية من القلب</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    min-height:100vh;
+
+    font-family:"Cairo",sans-serif;
+
+    background:
+    radial-gradient(circle at 20% 15%,#f2d2c8,transparent 30%),
+    radial-gradient(circle at 80% 85%,#dfc1b6,transparent 35%),
+    #f5ebe6;
+
+    color:#59443c;
+
+    overflow-x:hidden;
+
+    transition:opacity 1s;
+
+}
+
+.page{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:25px;
+
+}
+
+.card{
+
+    width:min(900px,95%);
+
+    background:rgba(255,250,247,.97);
+
+    border:1px solid #dec9bd;
+
+    border-radius:38px;
+
+    padding:50px 25px;
+
+    text-align:center;
+
+    box-shadow:
+    0 30px 90px rgba(80,55,45,.22);
+
+    animation:appear 1.2s ease;
+
+}
+
+@keyframes appear{
+
+    from{
+        opacity:0;
+        transform:scale(.9) translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+
+}
+
+.top{
+
+    color:#a27a69;
+
+    font-size:14px;
+
+    letter-spacing:3px;
+
+    margin-bottom:12px;
+
+}
+
+h1{
+
+    font-family:
+    "Playfair Display",
+    "Cairo",
+    serif;
+
+    color:#704e41;
+
+    font-size:46px;
+
+    margin-bottom:15px;
+
+}
+
+.intro{
+
+    color:#76615a;
+
+    line-height:2;
+
+    margin-bottom:30px;
+
+}
+
+
+/* الهدية */
+
+.gift{
+
+    width:190px;
+
+    height:160px;
+
+    margin:30px auto 40px;
+
+    position:relative;
+
+    cursor:pointer;
+
+    transition:.5s;
+
+}
+
+.gift:hover{
+
+    transform:
+    scale(1.05)
+    translateY(-5px);
+
+}
+
+.box{
+
+    position:absolute;
+
+    bottom:0;
+
+    left:10px;
+
+    width:170px;
+
+    height:115px;
+
+    background:#9b6f62;
+
+    border-radius:8px 8px 15px 15px;
+
+    box-shadow:
+    0 18px 35px rgba(80,55,45,.2);
+
+}
+
+.box::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:72px;
+
+    top:0;
+
+    width:27px;
+
+    height:115px;
+
+    background:#c49a89;
+
+}
+
+.lid{
+
+    position:absolute;
+
+    top:25px;
+
+    left:0;
+
+    width:190px;
+
+    height:35px;
+
+    background:#80594f;
+
+    border-radius:8px;
+
+    z-index:2;
+
+    transition:.7s;
+
+}
+
+.ribbon{
+
+    position:absolute;
+
+    left:77px;
+
+    top:0;
+
+    width:35px;
+
+    height:60px;
+
+    background:#c49a89;
+
+    z-index:3;
+
+}
+
+.bow{
+
+    position:absolute;
+
+    top:-15px;
+
+    left:65px;
+
+    width:60px;
+
+    height:35px;
+
+    z-index:5;
+
+}
+
+.bow::before,
+.bow::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:35px;
+
+    height:28px;
+
+    background:#c49a89;
+
+    border-radius:50%;
+
+}
+
+.bow::before{
+
+    left:0;
+
+    transform:rotate(25deg);
+
+}
+
+.bow::after{
+
+    right:0;
+
+    transform:rotate(-25deg);
+
+}
+
+.gift.open .lid{
+
+    transform:
+    translateY(-65px)
+    rotate(-4deg);
+
+}
+
+.gift.open{
+
+    transform:scale(1.05);
+
+}
+
+
+/* المحتوى */
+
+.final{
+
+    display:none;
+
+    animation:messageShow 1s ease;
+
+}
+
+.final.show{
+
+    display:block;
+
+}
+
+@keyframes messageShow{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.final h2{
+
+    color:#704e41;
+
+    font-family:
+    "Playfair Display",
+    "Cairo",
+    serif;
+
+    font-size:34px;
+
+    margin-bottom:20px;
+
+}
+
+.final-text{
+
+    color:#66534c;
+
+    font-size:17px;
+
+    line-height:2.3;
+
+    margin-bottom:35px;
+
+}
+
+
+/* الصور */
+
+.photos{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:15px;
+
+    margin:30px auto 40px;
+
+    max-width:750px;
+
+}
+
+.photo{
+
+    background:#fff;
+
+    padding:7px;
+
+    border-radius:18px;
+
+    box-shadow:
+    0 10px 25px rgba(80,55,45,.15);
+
+    transition:.4s;
+
+}
+
+.photo:hover{
+
+    transform:translateY(-7px);
+
+}
+
+.photo img{
+
+    width:100%;
+
+    aspect-ratio:1/1;
+
+    object-fit:cover;
+
+    border-radius:13px;
+
+    display:block;
+
+}
+
+.photo p{
+
+    color:#704e41;
+ font-size:14px;
+
+    margin-top:7px;
+
+}
+
+
+/* الفيديو */
+
+.video-section{
+
+    margin-top:20px;
+
+    padding-top:35px;
+
+    border-top:1px solid #dec9bd;
+
+}
+
+.video-section h3{
+
+    color:#704e41;
+
+    font-family:
+    "Playfair Display",
+    "Cairo",
+    serif;
+
+    font-size:30px;
+
+    margin-bottom:10px;
+
+}
+
+.video-section > p{
+
+    color:#76615a;
+
+    margin-bottom:20px;
+
+}
+
+.video-wrapper{
+
+    width:min(700px,100%);
+
+    margin:auto;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    background:#2f2521;
+
+    box-shadow:
+    0 20px 50px rgba(80,55,45,.22);
+
+}
+
+.video-wrapper video{
+
+    width:100%;
+
+    display:block;
+
+    max-height:500px;
+
+}
+
+
+/* الصوت */
+
+.music-box{
+
+    margin:30px auto;
+
+    padding:18px;
+
+    background:#fff;
+
+    border:1px solid #dec9bd;
+
+    border-radius:22px;
+
+    max-width:600px;
+
+}
+
+.music-box p{
+
+    color:#704e41;
+
+    margin-bottom:12px;
+
+    font-weight:600;
+
+}
+
+.music-box audio{
+
+    width:100%;
+
+}
+
+
+/* الدعوة */
+
+.prayer{
+
+    margin-top:35px;
+
+    padding:30px 22px;
+
+    background:#fff;
+
+    border:1px solid #dec9bd;
+
+    border-radius:28px;
+
+}
+
+.prayer h3{
+
+    color:#704e41;
+
+    font-size:27px;
+
+    margin-bottom:18px;
+
+}
+
+.prayer p{
+
+    color:#66534c;
+
+    line-height:2.4;
+
+    font-size:16px;
+
+}
+
+.signature{
+
+    margin-top:25px;
+
+    color:#805e50;
+
+    font-size:20px;
+
+    font-weight:600;
+
+}
+
+
+/* القلوب */
+
+.heart{
+
+    position:fixed;
+
+    bottom:-30px;
+
+    color:#a87972;
+
+    pointer-events:none;
+
+    z-index:30;
+
+    animation:
+    heartUp 4s linear forwards;
+
+}
+
+@keyframes heartUp{
+
+    0%{
+
+        transform:
+        translateY(0)
+        scale(.7);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:.8;
+
+    }
+
+    100%{
+
+        transform:
+        translateY(-110vh)
+        rotate(30deg)
+        scale(1.2);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* الموبايل */
+
+@media(max-width:700px){
+
+    .card{
+
+        padding:40px 18px;
+
+    }
+
+    h1{
+
+        font-size:37px;
+
+    }
+
+    .final h2{
+
+        font-size:29px;
+
+    }
+
+    .final-text{
+
+        font-size:15px;
+
+    }
+
+    .photos{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+<div class="card">
+
+
+
+
+<h1>
+
+    وصلنا لآخر المفاجأة
+
+</h1>
+
+
+<p class="intro">
+
+    كل خطوة كانت عشان نوصل للحظة دي.
+
+    <br>
+
+    وفي هدية صغيرة مستنياكي.
+
+    <br>
+
+    اضغطي على الهدية.
+
+</p>
+
+
+<!-- الهدية -->
+
+<div
+    class="gift"
+    id="gift"
+    onclick="openGift()"
+>
+
+    <div class="bow"></div>
+
+    <div class="lid"></div>
+
+    <div class="box"></div>
+
+    <div class="ribbon"></div>
+
+</div>
+
+
+<!-- المفاجأة -->
+
+<div
+    class="final"
+    id="final"
+>
+
+
+<h2>
+
+    لأجمل حماتي
+
+</h2>
+
+
+<p class="final-text">
+
+    الهدية دي مش مجرد صور أو فيديو.
+
+    <br>
+
+    دي حاجة صغيرة عشان نقولك إنك غالية علينا.
+
+    <br>
+
+    وربنا يديم وجودك وسطنا ويخليكي لينا.
+
+</p>
+
+
+<!-- الصور -->
+
+<div class="photos">
+
+
+<div class="photo">
+
+    <img
+        src="mother.jpg"
+        alt="صورة حماتي"
+    >
+
+    
+</div>
+
+
+<div class="photo">
+
+    <img
+        src="husband.jpg"
+        alt="زوجها"
+    >
+
+   
+
+</div>
+
+
+<div class="photo">
+
+    <img
+        src="mohamed.jpg"
+        alt="محمد"
+    >
+
+   
+</div>
+
+
+<div class="photo">
+
+    <img
+        src="radwa.jpg"
+        alt="رضوى"
+    >
+
+    
+
+</div>
+
+
+</div>
+
+
+<!-- الفيديو -->
+
+<div class="video-section">
+
+    <h3>
+
+        فيديو من القلب
+
+    </h3>
+
+
+    <p>
+
+        شغلي الفيديو وشوفي الذكريات.
+
+    </p>
+
+
+    <div class="video-wrapper">
+
+        <video
+            id="memoryVideo"
+            controls
+            playsinline
+            preload="metadata"
+        >
+
+            <source
+                src="video.mp4"
+                type="video/mp4"
+            >
+
+            المتصفح لا يدعم تشغيل الفيديو.
+
+        </video>
+
+    </div>
+
+</div>
+
+
+<!-- الأغنية -->
+
+<div class="music-box">
+
+    <p>
+
+        أغنية مخصوصة 
+
+    </p>
+ <audio
+        id="music"
+        controls
+        loop
+    >
+
+        <source
+            src="song.mp3"
+            type="audio/mpeg"
+        >
+
+        المتصفح لا يدعم تشغيل الصوت.
+
+    </audio>
+
+</div>
+
+
+<!-- الدعوة -->
+
+<div class="prayer">
+
+    <h3>
+
+        دعوة من القلب
+
+    </h3>
+
+
+    <p>
+
+        يا رب يحفظك ويبارك في عمرك وصحتك،
+        ويديم عليكي نعمة وجود أولادك حواليكي،
+        ويفرح قلبك بيهم وتشوفيهم دايمًا في أحسن حال.
+
+        <br><br>
+
+        يا رب يحفظ جوزك وأولادك وأختك وكل اللي بتحبيهم،
+        ويبعد عنكم المرض والتعب والحزن،
+        ويرزقكم راحة البال وستر الدنيا ونعيم الآخرة.
+
+        <br><br>
+
+        يا رب كل أمنية في قلبك تتحقق،
+        وكل دعوة دعوتيها ربنا يستجيبها ليكي،
+        وكل تعب عديتي بيه يعوضك عنه بفرحة كبيرة.
+
+        <br><br>
+
+        يا رب تفضلي دايمًا وسط أهلك وحبايبك،
+        والضحكة في بيتك ما تغيبش،
+        والمحبة بينكم تزيد مع كل سنة.
+
+        <br><br>
+
+        يا رب يكتبلك في كل يوم رزق،
+        وفي كل خطوة خير،
+        وفي كل دعوة إجابة،
+        وفي كل سنة فرحة جديدة.
+
+    </p>
+
+
+    <div class="signature">
+
+        كل سنة وانتي طيبة يا حماتي
+
+        <br>
+
+        وربنا يخليكي لينا.
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<script>
+
+
+function openGift(){
+
+    const gift =
+        document.getElementById("gift");
+
+
+    const final =
+        document.getElementById("final");
+
+
+    const music =
+        document.getElementById("music");
+
+
+    if(gift.classList.contains("open")){
+
+        return;
+
+    }
+
+
+    gift.classList.add("open");
+
+
+    /*
+        تشغيل الأغنية بعد ضغطة الهدية
+    */
+
+    music.volume = 0.7;
+
+    music.play().catch(function(){
+
+        console.log(
+            "اضغطي Play لتشغيل الأغنية"
+        );
+
+    });
+
+
+    setTimeout(function(){
+
+        final.classList.add("show");
+
+        celebration();
+
+
+    },700);
+
+}
+
+
+function celebration(){
+
+    const symbols = [
+        "♥",
+        "✦",
+        "✧",
+        "♡"
+    ];
+
+
+    for(let i = 0; i < 50; i++){
+
+        setTimeout(function(){
+
+            const heart =
+                document.createElement("div");
+
+
+            heart.className =
+                "heart";
+
+
+            heart.innerText =
+                symbols[
+                    Math.floor(
+                        Math.random()
+                        * symbols.length
+                    )
+                ];
+
+
+            heart.style.left =
+                Math.random() * 100 + "%";
+
+
+            heart.style.fontSize =
+                (15 + Math.random() * 25) + "px";
+
+
+            heart.style.animationDuration =
+                (3 + Math.random() * 2) + "s";
+
+
+            document.body.appendChild(heart);
+
+
+            setTimeout(function(){
+
+                heart.remove();
+
+            },5000);
+
+
+        },i * 70);
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

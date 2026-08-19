@@ -1,0 +1,775 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>رسائل من القلب</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    min-height:100vh;
+
+    font-family:"Cairo",sans-serif;
+
+    background:
+    radial-gradient(circle at 15% 15%,#f5d8cf,transparent 30%),
+    radial-gradient(circle at 85% 85%,#e4c8bc,transparent 30%),
+    #f5ebe6;
+
+    color:#59443c;
+
+    overflow-x:hidden;
+}
+
+.page{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:25px;
+
+}
+
+.card{
+
+    width:min(900px,95%);
+
+    background:rgba(255,250,247,.97);
+
+    border:1px solid #dec9bd;
+
+    border-radius:35px;
+
+    padding:45px 25px;
+
+    text-align:center;
+
+    box-shadow:
+    0 30px 80px rgba(80,55,45,.20);
+
+    animation:appear 1s ease;
+
+}
+
+@keyframes appear{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.small-title{
+
+    color:#a27a69;
+
+    font-size:14px;
+
+    letter-spacing:3px;
+
+    margin-bottom:10px;
+
+}
+
+h1{
+
+    font-family:
+    "Playfair Display",
+    "Cairo",
+    serif;
+
+    color:#704e41;
+
+    font-size:43px;
+
+    margin-bottom:12px;
+
+}
+
+.subtitle{
+
+    color:#76615a;
+
+    line-height:2;
+
+    margin-bottom:35px;
+
+}
+
+
+/* الرسائل */
+
+.messages{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:18px;
+
+}
+
+.message-card{
+
+    min-height:190px;
+
+    padding:25px 15px;
+
+    border-radius:25px;
+
+    background:#fff;
+
+    border:1px solid #dec9bd;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.message-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+    0 15px 35px rgba(80,55,45,.13);
+
+}
+
+.message-icon{
+
+    font-size:42px;
+
+    margin-bottom:12px;
+
+    transition:.4s;
+
+}
+
+.message-card h2{
+
+    color:#704e41;
+
+    font-size:20px;
+
+}
+
+.message-card p{
+
+    display:none;
+
+    color:#66534c;
+
+    line-height:2;
+
+    font-size:15px;
+
+    margin-top:15px;
+
+}
+
+.message-card.open{
+
+    cursor:default;
+
+}
+
+.message-card.open p{
+
+    display:block;
+
+    animation:textShow .6s ease;
+
+}
+
+.message-card.open .message-icon{
+
+    transform:scale(1.1);
+
+}
+
+
+@keyframes textShow{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* الدعوة الكبيرة */
+
+.final-message{
+
+    display:none;
+
+    margin-top:30px;
+
+    padding:32px 25px;
+
+    border-radius:28px;
+
+    background:#fff;
+
+    border:1px solid #dec9bd;
+
+    animation:finalShow .8s ease;
+
+}
+
+.final-message.show{
+
+    display:block;
+
+}
+
+.final-message h2{
+
+    font-family:
+    "Playfair Display",
+    "Cairo",
+    serif;
+
+    color:#704e41;
+
+    font-size:31px;
+
+    margin-bottom:18px;
+
+}
+
+.final-message p{
+
+    color:#66534c;
+
+    line-height:2.3;
+
+    font-size:16px;
+
+}
+
+
+@keyframes finalShow{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.9);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+/* الزر */
+
+.next-btn{
+
+    display:none;
+
+    margin:25px auto 0;
+
+    padding:15px 45px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#805e50;
+
+    color:white;
+
+    font-family:"Cairo",sans-serif;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.next-btn.show{
+
+    display:block;
+
+    animation:buttonShow .7s ease;
+
+}
+
+.next-btn:hover{
+
+    background:#65483e;
+
+    transform:translateY(-3px);
+
+}
+
+
+@keyframes buttonShow{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* القلوب */
+
+.heart{
+
+    position:fixed;
+
+    bottom:-30px;
+
+    color:#a87972;
+
+    pointer-events:none;
+ animation:
+    heartUp 4s linear forwards;
+
+    z-index:20;
+
+}
+
+@keyframes heartUp{
+
+    0%{
+
+        transform:
+        translateY(0)
+        scale(.7);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:.7;
+
+    }
+
+    100%{
+
+        transform:
+        translateY(-110vh)
+        rotate(25deg)
+        scale(1.2);
+
+        opacity:0;
+
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .messages{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .message-card{
+
+        min-height:150px;
+
+    }
+
+    h1{
+
+        font-size:35px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+<div class="card">
+
+
+<div class="small-title">
+
+    من القلب
+
+</div>
+
+
+<h1>
+
+    رسائل لأغلى ناس
+
+</h1>
+
+
+<p class="subtitle">
+
+    كل رسالة فيها دعوة من القلب.
+
+    <br>
+
+    افتحيهم واحدة واحدة.
+
+</p>
+
+
+<div class="messages">
+
+
+<!-- الزوج -->
+
+<div
+    class="message-card"
+    onclick="openMessage(this)"
+>
+
+    <div class="message-icon">
+
+        ♡
+
+    </div>
+
+    <h2>
+
+ للزوج
+
+    </h2>
+
+    <p>
+
+        ربنا يحفظهولك ويبارك في عمره وصحته،
+        ويديم بينكم المودة والرحمة،
+        ويبعد عنكم كل تعب وزعل،
+        ويرزقه راحة البال ويفتح له أبواب الخير،
+        ويجعل أيامكم الجاية كلها ستر ورضا وفرحة،
+        ويجمعكم دايمًا على الخير،
+        ويفضل بيتكم مليان محبة وطمأنينة،
+        وتشوفيه دايمًا في أحسن حال،
+        وربنا يديم وجوده في حياتك ويخليكم لبعض.
+
+    </p>
+
+</div>
+
+
+
+
+<div
+    class="message-card"
+    onclick="openMessage(this)"
+>
+
+    <div class="message-icon">
+        ♡
+    </div>
+
+    <h2>
+        للاخ
+    </h2>
+
+    <p>
+
+        ربنا يحفظه ويكرمه ويرزقه من واسع فضله،
+        ويفتح له كل أبواب الخير،
+        ويحقق له كل اللي نفسه فيه،
+        ويحفظه من كل سوء،
+        ويرزقه راحة البال وطمأنينة القلب،
+        ويبارك له في عمره وصحته وشغله وحياته،
+        ويفرح قلبه ويكتب له الخير في كل خطوة،
+        ويفضل دايمًا سند وفرحة لأهله.
+
+    </p>
+
+</div>
+
+
+
+
+<!-- الأخت -->
+
+<div
+    class="message-card"
+    onclick="openMessage(this)"
+>
+
+    <div class="message-icon">
+
+        ♡
+
+    </div>
+
+    <h2>
+
+        للأخت
+
+    </h2>
+
+    <p>
+
+        ربنا يحفظها ويبارك في عمرها،
+        ويفرح قلبها بكل اللي نفسها فيه،
+        ويكتب لها الخير في كل خطوة،
+        ويبعد عنها كل تعب وزعل،
+        ويرزقها راحة البال والسعادة،
+        ويديم المحبة بينكم،
+        وتفضل دايمًا قريبة من قلبك،
+        وتشوفيها في أحسن حال وتفرحي بيها،
+        وربنا يكتب لها أيام جاية كلها خير وفرحة وستر.
+
+    </p>
+
+</div>
+
+
+</div>
+
+
+
+<!-- الدعوة الكبيرة -->
+
+<div
+    class="final-message"
+    id="finalMessage"
+>
+
+    <h2>
+
+        دعوة من القلب ليكم كلكم
+
+    </h2>
+
+    <p>
+
+        يا رب يحفظكم لبعض ويجمعكم دايمًا على الخير والمحبة،
+        ويبعد عن بيتكم كل زعل وتعب،
+        ويرزقكم راحة البال وستر الدنيا ونعيم الآخرة،
+        ويفتح لكم أبواب الرزق من حيث لا تحتسبون،
+        ويحقق لكل واحد فيكم اللي نفسه فيه،
+        ويجبر خاطر كل واحد شايل هم،
+        ويفرح قلب كل واحد مستني فرحة،
+        ويشفي كل مريض،
+        ويفرج عن كل مهموم،
+        ويعوض كل واحد عن أي حاجة وجعته،
+        ويجعل أيامكم الجاية أحلى من اللي فات،
+        ويبارك في أعماركم وصحتكم وأولادكم،
+        ويديم المحبة بينكم،
+        وما يحرمكم من بعض أبدًا،
+        ويجمعكم دايمًا في أحسن حال،
+        وتفضلوا سند لبعض طول العمر،
+        وربنا يرزقكم من الخير أكتر مما تتمنوا،
+        ويكتب لكم في كل خطوة توفيق،
+        وفي كل يوم راحة،
+        وفي كل بيت فرحة،
+        وفي كل دعوة إجابة.
+
+    </p>
+
+</div>
+
+
+
+<button
+    class="next-btn"
+    id="nextBtn"
+    onclick="goFinal()"
+>
+
+    لسه في مفاجأة أخيرة
+
+</button>
+
+
+</div>
+
+</div>
+
+
+<script>
+
+
+let openedMessages = 0;
+
+
+function openMessage(card){
+
+    if(card.classList.contains("open")){
+
+        return;
+
+    }
+
+
+    card.classList.add("open");
+
+
+    openedMessages++;
+
+
+    createHearts();
+
+
+    if(openedMessages === 3){
+
+        setTimeout(function(){
+
+            document
+                .getElementById("finalMessage")
+                .classList.add("show");
+ document
+                .getElementById("nextBtn")
+                .classList.add("show");
+
+        },700);
+
+    }
+
+}
+
+
+function createHearts(){
+
+    for(let i = 0; i < 8; i++){
+
+        setTimeout(function(){
+
+            const heart =
+                document.createElement("div");
+
+
+            heart.className =
+                "heart";
+
+
+            heart.innerText =
+                "♥";
+
+
+            heart.style.left =
+                Math.random() * 100 + "%";
+
+
+            heart.style.fontSize =
+                (15 + Math.random() * 20) + "px";
+
+
+            document.body.appendChild(heart);
+
+
+            setTimeout(function(){
+
+                heart.remove();
+
+            },4000);
+
+        },i * 100);
+
+    }
+
+}
+
+
+function goFinal(){
+
+    document.body.style.transition =
+        "opacity 1s";
+
+
+    document.body.style.opacity =
+        "0";
+
+
+    setTimeout(function(){
+
+        window.location.href =
+            "final.html";
+
+    },1000);
+
+}
+
+</script>
+
+
+</body>
+
+</html>
